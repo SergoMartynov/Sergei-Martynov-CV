@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sergei Martynov - Interactive PM Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; }
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+        .timeline-item {
+            transition: all 0.2s ease-in-out;
+        }
+        .timeline-item:hover, .timeline-item.active {
+            background-color: #f0fdfa;
+            border-left-color: #0d9488;
+            transform: translateX(4px);
+        }
+        .timeline-item.active {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-200">
+
+<!-- Chosen Palette: Slate Backgrounds, Teal (#0d9488) Primary Accents, Indigo (#4f46e5) Secondary Accents -->
+<!-- Application Structure Plan: The SPA is designed as an interactive "Leadership Dashboard" to immediately engage hiring managers like Abdullah at APCO. It utilizes a grid-based layout prioritizing high-level quantitative impact (KPI cards) at the top, followed by an interactive timeline of experience (Left/Right split view) that prevents excessive scrolling and allows targeted exploration of roles. A dedicated skills visualization and certifications section closes the page. This structure was chosen because a static CV forces linear reading; this dashboard highlights the 'Agile Leadership' and 'Full Lifecycle Delivery' metrics first, then allows the user to drill down into specific R&D/AI experiences interactively. -->
+<!-- Visualization & Content Choices: 1. Executive Summary -> Text Block -> Sets context. 2. Key Achievements -> Dynamic Number Cards -> Goal: Inform -> Justification: High-contrast KPIs immediately demonstrate business value (e.g., 8x faster). 3. Professional Experience -> Interactive HTML Timeline + Dynamic Detail Pane -> Goal: Organize & Change -> Justification: Better than standard scrolling; allows users to focus on specific roles (like the AI/Robotics roles highly relevant to APCO). 4. Core Skills -> Chart.js Doughnut Chart -> Goal: Inform/Proportions -> Justification: Visually breaks down the 15+ years of experience into functional domains without using SVG. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <header class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 mb-8 flex flex-col md:flex-row justify-between items-start md:items-center">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl font-bold text-slate-900 tracking-tight mb-2">Sergei Martynov</h1>
+                <h2 class="text-xl text-teal-700 font-semibold mb-4">Senior Technical Project Manager | Certified Scrum Master</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Over 15 years of experience leading full project lifecycles and delivering complex Software, AI, and Fintech solutions. Proven track record of managing cross-functional, distributed teams, optimizing Agile processes, and driving end-to-end product delivery from initiation to successful market launch.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-4 text-sm font-medium text-slate-500">
+                    <span class="flex items-center gap-1 bg-slate-100 px-3 py-1 rounded-full">&#x1F4CD; Dubai, UAE</span>
+                    <span class="flex items-center gap-1 bg-slate-100 px-3 py-1 rounded-full">&#x2709; sergo.martynov@gmail.com</span>
+                    <span class="flex items-center gap-1 bg-slate-100 px-3 py-1 rounded-full">&#x1F4DE; +971 52 171 6281</span>
+                    <span class="flex items-center gap-1 bg-teal-50 text-teal-700 px-3 py-1 rounded-full">&#x1F393; Master's in Engineering</span>
+                </div>
+            </div>
+            <div class="mt-6 md:mt-0 md:ml-8 text-center bg-slate-50 p-6 rounded-xl border border-slate-100 min-w-[200px]">
+                <div class="text-4xl mb-2">&#x1F680;</div>
+                <div class="text-sm font-bold text-slate-800 uppercase tracking-wider">Ready for</div>
+                <div class="text-lg font-bold text-indigo-600 mt-1">APCO Technical Lead</div>
+            </div>
+        </header>
+
+        <section class="mb-10">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-slate-900">Delivery Impact Metrics</h3>
+                <p class="text-slate-500 mt-1">This section highlights the quantitative outcomes of my Agile leadership and process optimization initiatives across recent roles, providing immediate context on business value delivered.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 border-t-4 border-t-teal-500">
+                    <div class="text-3xl font-black text-slate-800 mb-1">8x</div>
+                    <div class="text-sm font-semibold text-teal-600 mb-2">Faster Project Planning</div>
+                    <div class="text-xs text-slate-500">Utilized AI for technical requirements analysis and scope definition at Aether.</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 border-t-4 border-t-indigo-500">
+                    <div class="text-3xl font-black text-slate-800 mb-1">45%</div>
+                    <div class="text-sm font-semibold text-indigo-600 mb-2">Team Career Growth</div>
+                    <div class="text-xs text-slate-500">Introduced mentorship systems within 1 year while scaling a team of 10 at Republic.</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 border-t-4 border-t-blue-500">
+                    <div class="text-3xl font-black text-slate-800 mb-1">50%</div>
+                    <div class="text-sm font-semibold text-blue-600 mb-2">Faster Defect Resolution</div>
+                    <div class="text-xs text-slate-500">Achieved via standardized technical documentation and incident SOPs at Align Tech.</div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 border-t-4 border-t-purple-500">
+                    <div class="text-3xl font-black text-slate-800 mb-1">100%</div>
+                    <div class="text-sm font-semibold text-purple-600 mb-2">API Test Coverage</div>
+                    <div class="text-xs text-slate-500">Established baseline quality approach for critical logic in MVP launch.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-10">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold text-slate-900">Interactive Career Timeline</h3>
+                <p class="text-slate-500 mt-1">Explore my professional history by selecting roles from the timeline. This interactive view allows you to drill down into specific project management responsibilities and achievements without scrolling through dense text. Relevant to APCO's needs, pay special attention to AI/ML and R&D integration roles.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-4 flex flex-col gap-3" id="timeline-container">
+                </div>
+
+                <div class="lg:col-span-8">
+                    <div class="bg-white rounded-2xl shadow-md border border-slate-100 p-8 h-full min-h-[500px] flex flex-col" id="role-detail-container">
+                        <div class="text-center text-slate-400 mt-20">
+                            <div class="text-5xl mb-4">&#x1F448;</div>
+                            <p>Select a role from the timeline to view detailed responsibilities and achievements.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-1">Core Competencies Distribution</h3>
+                    <p class="text-sm text-slate-500">A visual breakdown of my primary skill domains based on 15 years of project delivery, demonstrating a balanced foundation in management, technical understanding, and quality governance.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 flex flex-col">
+                <div class="mb-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-1">Education & Certifications</h3>
+                    <p class="text-sm text-slate-500">Formal training and active certifications supporting Agile leadership and technical project delivery capabilities.</p>
+                </div>
+                
+                <div class="space-y-6 flex-grow">
+                    <div class="flex items-start gap-4 p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <div class="text-3xl text-indigo-500">&#x1F393;</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Master's Degree in Engineering</h4>
+                            <p class="text-sm text-slate-600">Moscow Institute of Electronics and Mathematics</p>
+                            <p class="text-xs font-semibold text-slate-400 mt-1">Metrology, Standardization and Certification (2003-2008)</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4 p-4 bg-teal-50 rounded-lg border border-teal-100">
+                        <div class="text-3xl text-teal-600">&#x1F3C6;</div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Scrum Master Certified (CSM)</h4>
+                            <p class="text-sm text-slate-600">Scrum Alliance - Agile Leadership</p>
+                            <p class="text-xs font-semibold text-teal-600 mt-1">Active - Expires 01.2028</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                        <div class="p-3 border border-slate-100 rounded flex items-center gap-2 text-sm text-slate-700 bg-white">
+                            <span>&#x2714;</span> Agile Project Manager (Otus)
+                        </div>
+                        <div class="p-3 border border-slate-100 rounded flex items-center gap-2 text-sm text-slate-700 bg-white">
+                            <span>&#x2714;</span> QA Lead (Otus)
+                        </div>
+                        <div class="p-3 border border-slate-100 rounded flex items-center gap-2 text-sm text-slate-700 bg-white">
+                            <span>&#x2714;</span> Python QA Engineer (Otus)
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </div>
+
+    <script>
+        const resumeData = [
+            {
+                id: 'aether',
+                company: 'Aether',
+                location: 'Dubai, UAE',
+                title: 'Technical Delivery & QA Lead',
+                period: '02.2024 - 10.2025',
+                icon: '&#x1F310;',
+                context: 'A global omnichannel agency delivering seamless customer experiences.',
+                responsibilities: [
+                    'Managed the full project lifecycle for a key product MVP, ensuring on-time market release within scope and budget constraints.',
+                    'Acted as Scrum Master and Agile leader, managing sprint cycles, prioritizing deliverables, and tracking cross-functional dependencies to improve team predictability.',
+                    'Served as Release Manager, formalizing the end-to-end delivery lifecycle and introducing a predictable, stable release train cadence.',
+                    'Supported resource planning and workload allocation by conducting full-cycle hiring and onboarding of technical engineers.'
+                ],
+                achievements: [
+                    'Utilized AI for technical requirements analysis and scope definition, accelerating project planning phases by 8x.',
+                    'Maintained accurate project documentation, SOPs, and tracking metrics using modern project management tools to ensure alignment with stakeholder objectives.'
+                ]
+            },
+            {
+                id: 'republic',
+                company: 'Republic',
+                location: 'Dubai, UAE',
+                title: 'Head of Quality & Release Management',
+                period: '09.2020 - 02.2024',
+                icon: '&#x1F4B8;',
+                context: 'A global fintech firm backed by Morgan Stanley and AngelList.',
+                responsibilities: [
+                    'Led the end-to-end delivery and successful market launch of 4 strategic Fintech products, coordinating efforts across distributed, cross-cultural development teams.',
+                    'Established a standardized framework for the release lifecycle and created department SOPs, transitioning the organization to a predictable weekly release cadence.',
+                    'Supported resource capacity planning, building and training a high-performing technical team of 10 engineers from the ground up over eight months.'
+                ],
+                achievements: [
+                    'Identified and implemented process improvements, introducing a mentorship system that resulted in 45% of engineers achieving career growth within a year.',
+                    'Optimized incident management and crisis-handling workflows, accelerating issue resolution through cross-functional collaboration under tight deadlines.'
+                ]
+            },
+            {
+                id: 'xor',
+                company: 'XOR Group',
+                location: 'Moscow, Russia',
+                title: 'Project Delivery Manager (AI/ML)',
+                period: '04.2020 - 09.2020',
+                icon: '&#x1F9E0;',
+                context: 'Project Work: Develops AI and computer vision for transportation safety.',
+                responsibilities: [
+                    'Organized the end-to-end release process for client-facing AI solutions, ensuring the timely delivery of technical updates for the Moscow Metro.',
+                    'Facilitated Agile processes as a Scrum Master, managing sprints and enhancing integration collaboration between internal R&D teams and external clients.',
+                    'Oversaw the preparation and delivery of machine learning datasets to support R&D progress.'
+                ],
+                achievements: [
+                    'Successfully improved the accuracy of driver facial expression recognition models through targeted ML workflows.',
+                    'Implemented standardized task templates and SOPs, speeding up development cycles by 20% and reducing rework by 30%.'
+                ]
+            },
+            {
+                id: 'abagy',
+                company: 'ABAGY Robotic Systems',
+                location: 'Moscow, Russia',
+                title: 'Project Delivery Lead (AI & Robotics)',
+                period: '06.2019 - 03.2020',
+                icon: '&#x1F9BE;',
+                context: 'Specializes in AI automated welding and painting for industrial manufacturing.',
+                responsibilities: [
+                    'Coordinated software and hardware integration efforts as a release manager, ensuring uninterrupted deployment of AI-driven manufacturing equipment.',
+                    'Architected deployment strategies and technical protocols, achieving 100% readiness for robotic systems deployment.'
+                ],
+                achievements: [
+                    'Managed project risks and compliance tracking for critical safety systems, guaranteeing stability in industrial environments.'
+                ]
+            },
+            {
+                id: 'yandex',
+                company: 'Yandex',
+                location: 'Moscow, Russia',
+                title: 'Technical Release Engineer',
+                period: '09.2017 - 06.2019',
+                icon: '&#x1F50D;',
+                context: 'An international IT company with 25,700 employees.',
+                responsibilities: [
+                    'Organized cross-functional workflows and monitored service integrations, ensuring high availability and seamless end-user experiences.',
+                    'Led resource planning initiatives by developing an internship program, successfully training 6 engineers to maintain team velocity and manage workload allocation.'
+                ],
+                achievements: [
+                    'Scaled the release management process, increasing deployment frequency to three times per week for high-load, large-scale services.'
+                ]
+            },
+            {
+                id: 'align',
+                company: 'Align Technology',
+                location: 'Moscow, Russia',
+                title: 'Software Quality & Project Engineer',
+                period: '07.2012 - 08.2017',
+                icon: '&#x1F9B7;',
+                context: 'American medical maker of famed invisible aligners Invisalign.',
+                responsibilities: [
+                    'Managed test data generation and environments for an R&D-driven 3D scanner project, enabling development progress and ensuring on-time release milestones.',
+                    'Collaborated with stakeholders to implement user feedback mechanisms, increasing technician efficiency by 15% and product quality by 20%.'
+                ],
+                achievements: [
+                    'Standardized technical documentation and incident reporting templates, reducing defect resolution time by 50%.'
+                ]
+            }
+        ];
+
+        let currentState = {
+            selectedRoleId: null
+        };
+
+        const timelineContainer = document.getElementById('timeline-container');
+        const roleDetailContainer = document.getElementById('role-detail-container');
+
+        function renderTimeline() {
+            timelineContainer.innerHTML = '';
+            resumeData.forEach((role, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item cursor-pointer p-4 bg-white rounded-lg border border-slate-200 border-l-4 border-l-slate-300 flex items-center gap-4';
+                item.dataset.id = role.id;
+                
+                item.innerHTML = `
+                    <div class="text-2xl w-10 text-center">${role.icon}</div>
+                    <div class="flex-grow">
+                        <h4 class="font-bold text-slate-800">${role.title}</h4>
+                        <div class="text-sm font-medium text-slate-600">${role.company}</div>
+                        <div class="text-xs text-slate-400 mt-1">${role.period}</div>
+                    </div>
+                    <div class="text-slate-300">&#x276F;</div>
+                `;
+
+                item.addEventListener('click', () => selectRole(role.id));
+                timelineContainer.appendChild(item);
+            });
+        }
+
+        function selectRole(id) {
+            currentState.selectedRoleId = id;
+            const selectedData = resumeData.find(r => r.id === id);
+
+            document.querySelectorAll('.timeline-item').forEach(el => {
+                el.classList.remove('active', 'bg-teal-50', 'border-l-teal-600');
+                if (el.dataset.id === id) {
+                    el.classList.add('active', 'bg-teal-50', 'border-l-teal-600');
+                }
+            });
+
+            if (selectedData) {
+                let resList = selectedData.responsibilities.map(r => `<li class="mb-2 pl-2 border-l-2 border-slate-200 text-slate-700">${r}</li>`).join('');
+                let achList = selectedData.achievements.map(a => `<li class="mb-2 pl-2 border-l-2 border-teal-300 text-slate-700 font-medium">${a}</li>`).join('');
+
+                roleDetailContainer.innerHTML = `
+                    <div class="flex items-start justify-between mb-6 border-b border-slate-100 pb-4">
+                        <div>
+                            <h2 class="text-3xl font-bold text-slate-900 mb-2">${selectedData.title}</h2>
+                            <div class="flex items-center gap-3 text-sm">
+                                <span class="font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">${selectedData.company}</span>
+                                <span class="text-slate-500 flex items-center gap-1">&#x1F4CD; ${selectedData.location}</span>
+                                <span class="text-slate-500 flex items-center gap-1">&#x1F4C5; ${selectedData.period}</span>
+                            </div>
+                        </div>
+                        <div class="text-5xl opacity-20">${selectedData.icon}</div>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-4 rounded-lg mb-6 text-sm italic text-slate-600 border border-slate-100">
+                        ${selectedData.context}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 flex-grow">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4 border-b border-slate-100 pb-2">
+                                <span class="text-indigo-500">&#x2699;&#xFE0F;</span> Core Responsibilities
+                            </h3>
+                            <ul class="text-sm space-y-1 list-none">
+                                ${resList}
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4 border-b border-slate-100 pb-2">
+                                <span class="text-teal-500">&#x1F3C6;</span> Key Achievements
+                            </h3>
+                            <ul class="text-sm space-y-1 list-none">
+                                ${achList}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                
+                roleDetailContainer.classList.add('opacity-0');
+                setTimeout(() => {
+                    roleDetailContainer.style.transition = 'opacity 0.3s ease-in';
+                    roleDetailContainer.classList.remove('opacity-0');
+                }, 50);
+            }
+        }
+
+        function initSkillsChart() {
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: [
+                        'Full Lifecycle Mgmt', 
+                        'Agile & Scrum Leadership', 
+                        'AI / ML Integration', 
+                        'Release Management', 
+                        'Cross-functional Team Lead'
+                    ],
+                    datasets: [{
+                        data: [25, 20, 20, 20, 15],
+                        backgroundColor: [
+                            '#0d9488', 
+                            '#4f46e5', 
+                            '#0ea5e9', 
+                            '#64748b', 
+                            '#8b5cf6'  
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                font: {
+                                    family: "'Segoe UI', Roboto, sans-serif",
+                                    size: 13
+                                },
+                                padding: 20,
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            padding: 12,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': Focus Area';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            initSkillsChart();
+            
+            if (resumeData.length > 0) {
+                selectRole(resumeData[0].id);
+            }
+        });
+
+    </script>
+</body>
+</html>
