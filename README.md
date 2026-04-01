@@ -3,7 +3,7 @@
 An interactive, single-page application (SPA) acting as a dynamic portfolio and Curriculum Vitae for Sergei Martynov, a Senior Technical Project Manager and Certified Scrum Master.
 
 ## 🚀 Live Demo
-[Insert Link to your GitHub Pages URL here, e.g., [https://yourusername.github.io/sergei-interactive-cv](https://yourusername.github.io/sergei-interactive-cv)]
+https://sergomartynov.github.io/Sergei-Martynov-CV/
 
 ## 🛠️ Built With
 * **HTML5** * **Tailwind CSS** (via CDN for responsive, utility-first styling)
