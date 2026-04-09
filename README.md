@@ -19,12 +19,9 @@ https://sergomartynov.github.io/Sergei-Martynov-CV/
 ## 📂 Local Setup
 Since this is a static HTML file utilizing CDNs, no build tools or package managers (like npm) are required. 
 
-1. Clone the repository:
-   \`\`\`bash
-   git clone [https://github.com/yourusername/sergei-interactive-cv.git](https://github.com/yourusername/sergei-interactive-cv.git)
-   \`\`\`
+1. Clone the repository: `bash git clone https://github.com/yourusername/sergei-interactive-cv.git`
 2. Open `index.html` directly in your web browser.
 
 ## 📫 Contact
 * **Email:** sergo.martynov@gmail.com
-* **LinkedIn:** https://www.linkedin.com/in/sergei-martynov-manager/
+* **LinkedIn:** https://www.linkedin.com/in/sergmartynov/
